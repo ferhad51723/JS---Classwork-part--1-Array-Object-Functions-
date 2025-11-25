@@ -255,101 +255,145 @@ let students = [
 ];
 
 
-
-function printAllStudents(students) {
-    students.forEach(student => {
-        console.log(student)
-    })
+function logAllStudents(students) {
+    students.forEach(student => console.log(student));
 }
 
-function printStudentsName(students) {
-    students.forEach(student => {
-        console.log(student.name)
-    })
+function logStudentNames(students) {
+    students.forEach(student => console.log(student.name));
 }
 
-function printStudentsNameAndSurnames(students) {
-    students.forEach(student => {
-        console.log(student.name + " " + student.surname)
-    })
+function logFullNames(students) {
+    students.forEach(student => console.log(`${student.name} ${student.surname}`));
 }
 
-function printStudentIfFailed(students) {
+function logFailedStudents(students) {
     students.forEach(student => {
-        if (student.fail === true) {
-            console.log(student.name + " " + student.surname)
+        if (student.fail) {
+            console.log(`${student.name} ${student.surname}`);
         }
-    })
+    });
 }
 
-function studentMaxHobbies(students) {
-    let max = students[0].hobbies.length
-    let tempStudent = students[0]
+function logStudentsInRelationship(students) {
     students.forEach(student => {
-        if (max < student.hobbies.length) {
-            max = student.hobbies.length
-            tempStudent = student
+        if (student.boyfriendGirlfriend) {
+            console.log(`${student.name} ${student.surname}`);
         }
-    })
-    console.log(tempStudent)
+    });
 }
 
-function studentMaxAvg(students) {
-    let max = students[0].avgPoint
-    let tempStudent = students[0]
-    students.forEach(student => {
-        if (max < student.avgPoint) {
-            max = student.avgPoint
-            tempStudent = student
-        }
-    })
-    console.log(tempStudent)
-}
-
-function studentMaxLengthPassword(students) {
-    let max = students[0].password.length
-    let tempStudent = students[0]
-    students.forEach(student => {
-        if (max < student.password.length) {
-            max = student.password.length
-            tempStudent = student
-        }
-    })
-    console.log(tempStudent)
-}
-
-function studentBoyfriendGirlfriend(students) {
-    students.forEach(student => {
-        if (student.boyfriendGirlfriend === true) {
-            console.log(student.name + " " + student.surname)
-        }
-    })
-}
-
-function student20Age(students) {
+function logDetailsOfTwentyYearOlds(students) {
     let order = 1;
     students.forEach(student => {
         if (student.age === 20) {
-            console.log(order + ". " + student.name + " " + student.surname + "   ")
-            student.teacher.forEach(teacher => {
-                console.log(teacher.name)
-            })
-            order++
+            console.log(`${order}. ${student.name} ${student.surname}`);
+            student.teacher.forEach(teacher => console.log(teacher.name));
+            order++;
         }
-    })
+    });
 }
 
-function studentsSalaryDollar(students) {
+function logStudentTeacherCounts(students) {
     students.forEach(student => {
-        student.salaryAZN = Math.floor(student.salaryAZN/1.70) + "$"
-    })
-
-    students.forEach(student => {
-        console.log(student)
-    })
+        console.log(`${student.name}: ${student.teacher.length} teachers`);
+    });
 }
 
-function studentsTeacherUpperName(students) {
+function logTeachersForFemaleStudents(students) {
+    students.forEach(student => {
+        if (student.gender === "girl") {
+            const targetTeacher = student.teacher.find(t => t.id === 3);
+            if (targetTeacher) {
+                console.log(targetTeacher.name);
+            }
+        }
+    });
+}
+
+function findStudentWithMostHobbies(students) {
+    // reduce istifadə etmək daha qısadır
+    const result = students.reduce((prev, current) => 
+        (prev.hobbies.length > current.hobbies.length) ? prev : current
+    );
+    console.log(result);
+}
+
+function findTopStudentByAverage(students) {
+    const result = students.reduce((prev, current) => 
+        (prev.avgPoint > current.avgPoint) ? prev : current
+    );
+    console.log(result);
+}
+
+function findStudentWithLongestPassword(students) {
+    const result = students.reduce((prev, current) => 
+        (prev.loginDetail.password.length > current.loginDetail.password.length) ? prev : current
+    );
+    console.log(result);
+}
+
+function findStudentsWithNoDigitPassword(students) {
+    students.forEach(student => {
+        if (!/\d/.test(student.loginDetail.password)) {
+            console.log(student);
+        }
+    });
+}
+
+function calculateTotalAge(students) {
+    return students.reduce((acc, student) => acc + student.age, 0);
+}
+
+function calculateTotalAveragePoint(students) {
+    return students.reduce((acc, student) => acc + student.avgPoint, 0);
+}
+
+function calculateAverageAge(students) {
+    if (students.length === 0) return 0;
+    return calculateTotalAge(students) / students.length;
+}
+
+function getBookLovers(students) {
+    return students.filter(student => student.hobbies.includes("book"));
+}
+
+function getStudentCredentials(students) {
+    return students.map(student => ({
+        name: student.name,
+        surname: student.surname,
+        password: student.loginDetail.password
+    }));
+}
+
+function mapGenderAndAge(students) {
+    return students.map(student => ({
+        gender: student.gender,
+        age: student.age
+    }));
+}
+
+function calculateTotalNameLength(students) {
+    return students.reduce((acc, student) => acc + student.name.length + student.surname.length, 0);
+}
+
+function getReversedStudentNames(students) {
+    return students.map(student => student.name.split("").reverse().join(""));
+}
+
+function extractAllHobbies(students) {
+    return students.flatMap(student => student.hobbies);
+}
+
+function convertSalariesToUSD(students) {
+    students.forEach(student => {
+        // Rəqəmi stringə çevirmək riyazi əməliyyatları pozur, amma istəyə uyğun:
+        student.salaryAZN = Math.floor(student.salaryAZN / 1.70) + "$";
+    });
+    console.log(students);
+}
+
+function capitalizeTeacherNames(students) {
     students.forEach(student => {
         student.teacher.forEach(teacher => {
             teacher.name = teacher.name.charAt(0).toUpperCase() + teacher.name.slice(1);
@@ -357,24 +401,29 @@ function studentsTeacherUpperName(students) {
     });
 }
 
-function passwordNotNumber(students){
+function addTitleToTeacherNames(students) {
     students.forEach(student => {
-        if(!(/\d/.test(student.loginDetail.password))){
-            console.log(student)
-        }
-    })
+        student.teacher.forEach(teacher => {
+            teacher.name = `${teacher.name} mellim`;
+        });
+    });
 }
 
-function teacherId3(students){
+function padPasswordsWithSpaces(students) {
     students.forEach(student => {
-        if(student.gender === "girl"){
-           if(student.teacher.id === 3){
-               console.log(student.teacher.name)
-           }
-        }
-    })
+        student.loginDetail.password = "   " + student.loginDetail.password;
+    });
+}
+//--------------------------------------------------
+function maskLastFourCharsOfPassword(students) {
+    students.forEach(student => {
+        student.loginDetail.password = student.loginDetail.password.replace(/\w{4}$/g, "****");
+    });
 }
 
-function studentsTeacherNameLength(students){
-    
+function syncSurnameLengthWithName(students) {
+    students.forEach(student => {
+       const targetLength = student.name.length;
+       student.surname = student.surname.padEnd(targetLength, ".").slice(0, targetLength);
+    });
 }
